@@ -1,0 +1,37 @@
+{
+  "name": "bth012-a2",
+  "version": "1.0.0",
+  "description": "Emberfall: The Last Beacon - a DOM-based adventure game for BTH012 Assignment 2",
+  "main": "src/server/start.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server/start.js",
+    "build:pages": "node scripts/build-pages.js",
+    "test": "vitest run",
+    "tests": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [
+    "bth012",
+    "game",
+    "javascript",
+    "dom"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/eslint-plugin": "^1.6.26",
+    "eslint": "^10.8.0",
+    "eslint-plugin-n": "^18.2.2",
+    "eslint-plugin-promise": "^7.3.0",
+    "globals": "^17.9.0",
+    "jsdom": "^31.3.0",
+    "vitest": "^4.1.10"
+  }
+}

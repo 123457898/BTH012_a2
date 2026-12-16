@@ -1,0 +1,310 @@
+/*
+ * Emberfall's animations.
+ *
+ * 1. rise-in / screen-enter      - screens and cards enter with a soft lift.
+ * 2. art-breathe / fog-drift     - the hero illustration breathes and fog rolls.
+ * 3. ember-float                 - embers rise across the hero frame.
+ * 4. player-bob / player-hit     - the wanderer idles, then recoils when hurt.
+ * 5. item-twinkle / hazard-haunt - tokens shimmer and drift independently.
+ * 6. shard-pip / heart-beat      - HUD pips and hearts pulse.
+ * 7. current-glow / beacon-pulse - the active tile and Beacon glow.
+ * 8. log-entry-in                - each new journal line slides in.
+ * 9. overlay-fade / overlay-rise - win and lose dialogs arrive with ceremony.
+ * 10. toast-in                   - save and error notices slide up.
+ */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes art-breathe {
+  from {
+    transform: scale(1.015) translateY(0);
+  }
+
+  to {
+    transform: scale(1.06) translateY(-1.4%);
+  }
+}
+
+@keyframes fog-drift {
+  from {
+    transform: translate3d(-3%, 1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+}
+
+@keyframes ember-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+
+  14% {
+    opacity: 0.95;
+  }
+
+  82% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 22px), -420px, 0) scale(1.05);
+  }
+}
+
+@keyframes mark-flicker {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  58% {
+    opacity: 0.76;
+  }
+
+  72% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes button-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 28px rgb(240 157 53 / 28%),
+      inset 0 1px 0 rgb(255 255 255 / 45%);
+  }
+
+  50% {
+    box-shadow:
+      0 14px 38px rgb(240 157 53 / 42%),
+      0 0 0 4px rgb(242 177 74 / 8%),
+      inset 0 1px 0 rgb(255 255 255 / 50%);
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  12% {
+    transform: scale(1.12);
+  }
+
+  24% {
+    transform: scale(1);
+  }
+
+  36% {
+    transform: scale(1.07);
+  }
+
+  48% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shard-pip {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+@keyframes player-bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, calc(-50% - 4px));
+  }
+}
+
+@keyframes player-hit {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  20% {
+    transform: translate(calc(-50% - 5px), -50%) rotate(-5deg) scale(1.04);
+  }
+
+  40% {
+    transform: translate(calc(-50% + 5px), -50%) rotate(5deg) scale(1.04);
+  }
+
+  60% {
+    transform: translate(calc(-50% - 3px), -50%) rotate(-3deg) scale(1.02);
+  }
+
+  80% {
+    transform: translate(calc(-50% + 3px), -50%) rotate(2deg) scale(1.02);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes item-twinkle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(2deg) scale(1.06);
+  }
+}
+
+@keyframes hazard-haunt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes mire-bubble {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-1px) scale(1.05);
+  }
+}
+
+@keyframes current-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(255 208 122 / 55%),
+      0 0 22px rgb(242 177 74 / 30%);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(255 208 122 / 75%),
+      0 0 34px rgb(242 177 74 / 48%);
+  }
+}
+
+@keyframes beacon-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes log-entry-in {
+  from {
+    opacity: 0;
+    transform: translateX(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.welcome__embers span:nth-child(odd) {
+  --drift: 22px;
+}
+
+.welcome__embers span:nth-child(even) {
+  --drift: -26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

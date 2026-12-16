@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a202c"/>
+      <stop offset="0.52" stop-color="#1d4650"/>
+      <stop offset="1" stop-color="#7e7147"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.78" cy="0.4" r="0.52">
+      <stop offset="0" stop-color="#ffe2a1" stop-opacity="0.95"/>
+      <stop offset="0.26" stop-color="#ffbf63" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb652" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e5e52"/>
+      <stop offset="1" stop-color="#143a36"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d7355"/>
+      <stop offset="1" stop-color="#173f34"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4e8058"/>
+      <stop offset="1" stop-color="#133228"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d1b572" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#6e6c47" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.78">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02080c" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#sky)"/>
+  <circle cx="156" cy="80" r="72" fill="url(#sun)"/>
+  <circle cx="156" cy="80" r="11" fill="#ffe8ae"/>
+  <path d="M0 74 Q42 58 84 72 T160 68 T210 76 L210 108 L0 108Z" fill="#0c202c" opacity="0.46"/>
+  <path d="M0 112 Q48 82 98 102 T210 90 L210 152 L0 152Z" fill="url(#hillBack)"/>
+  <path d="M0 132 Q44 103 91 123 T210 112 L210 174 L0 174Z" fill="url(#hillMid)"/>
+  <path d="M0 133 C38 142 70 143 113 153 C132 158 150 168 165 184 L0 184Z" fill="url(#trail)"/>
+  <path d="M0 156 Q52 140 102 152 T210 144 L210 210 L0 210Z" fill="url(#hillFront)"/>
+  <path d="M18 146 C21 128 25 106 23 82 C22 70 13 61 4 55 C18 57 29 67 32 82 C35 106 35 130 39 147Z" fill="#0a1c19"/>
+  <circle cx="23" cy="61" r="20" fill="#173c32"/>
+  <circle cx="7" cy="73" r="15" fill="#1e4d3d"/>
+  <circle cx="39" cy="76" r="14" fill="#1d493a"/>
+  <circle cx="24" cy="43" r="14" fill="#245743"/>
+  <g fill="#f6d27c">
+    <circle cx="64" cy="164" r="1.7"/>
+    <circle cx="82" cy="151" r="1.4"/>
+    <circle cx="131" cy="170" r="1.7"/>
+    <circle cx="154" cy="154" r="1.3"/>
+    <circle cx="176" cy="177" r="1.5"/>
+    <circle cx="104" cy="182" r="1.3"/>
+  </g>
+  <g fill="#c7d5b3">
+    <circle cx="55" cy="181" r="1.8"/>
+    <circle cx="90" cy="174" r="1.5"/>
+    <circle cx="146" cy="183" r="1.8"/>
+    <circle cx="162" cy="168" r="1.3"/>
+  </g>
+  <g fill="none" stroke="#8fb47b" stroke-width="1.2" stroke-linecap="round" opacity="0.65">
+    <path d="M44 188 Q46 177 50 172"/>
+    <path d="M50 188 Q56 180 61 178"/>
+    <path d="M122 188 Q125 179 129 175"/>
+    <path d="M128 189 Q134 182 138 181"/>
+    <path d="M164 190 Q165 181 169 177"/>
+  </g>
+  <rect width="200" height="200" fill="url(#vignette)"/>
+</svg>

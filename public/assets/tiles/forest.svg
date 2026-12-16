@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071923"/>
+      <stop offset="0.55" stop-color="#123b3f"/>
+      <stop offset="1" stop-color="#0b2728"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.66" cy="0.24" r="0.5">
+      <stop offset="0" stop-color="#d6f2df" stop-opacity="0.65"/>
+      <stop offset="0.22" stop-color="#8cd3c2" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#8cd3c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23483a"/>
+      <stop offset="1" stop-color="#071a18"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffd98c" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.42" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02080c" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#sky)"/>
+  <circle cx="132" cy="49" r="70" fill="url(#moon)"/>
+  <circle cx="132" cy="48" r="10" fill="#c9e9da" opacity="0.72"/>
+  <path d="M112 0 L175 164 L132 164 L96 0Z" fill="url(#shaft)"/>
+  <path d="M0 148 Q44 132 92 142 T210 132 L210 210 L0 210Z" fill="url(#ground)"/>
+  <g fill="#061412">
+    <path d="M4 150 L16 156 L11 200 L-4 200Z"/>
+    <path d="M36 144 L49 148 L56 200 L35 200Z"/>
+    <path d="M164 146 L177 151 L187 200 L160 200Z"/>
+  </g>
+  <g fill="#081b18">
+    <path d="M53 35 L62 37 L58 200 L47 200Z"/>
+    <path d="M92 18 L104 22 L112 200 L86 200Z"/>
+    <path d="M142 40 L152 43 L155 200 L137 200Z"/>
+  </g>
+  <g fill="#0c2723">
+    <path d="M36 30 C42 20 48 27 50 34 C58 28 69 34 61 45 C72 46 66 60 57 58 C60 69 46 70 42 61 C33 70 22 60 29 52 C19 48 25 36 36 42Z"/>
+    <path d="M85 5 C94 -4 102 3 104 10 C114 6 122 14 111 22 C122 28 113 40 104 36 C102 49 87 46 85 36 C75 42 68 31 78 25 C72 15 79 8 85 14Z"/>
+    <path d="M137 24 C146 18 153 25 153 31 C162 28 169 37 157 43 C163 52 151 59 145 51 C139 59 128 51 134 43 C125 36 130 27 137 32Z"/>
+  </g>
+  <g fill="none" stroke="#173b32" stroke-width="2" stroke-linecap="round">
+    <path d="M57 82 Q82 73 105 84"/>
+    <path d="M58 90 Q78 86 98 94"/>
+    <path d="M145 84 Q126 76 112 88"/>
+  </g>
+  <g fill="#0a1f1c">
+    <path d="M42 200 L58 158 L65 171 L72 154 L83 200Z"/>
+    <path d="M116 200 L125 173 L131 185 L140 166 L155 200Z"/>
+  </g>
+  <g fill="#e9bd67">
+    <circle cx="90" cy="126" r="1.6"/>
+    <circle cx="113" cy="105" r="1.2"/>
+    <circle cx="69" cy="112" r="1.1"/>
+    <circle cx="159" cy="124" r="1.4"/>
+    <circle cx="129" cy="144" r="1.2"/>
+  </g>
+  <rect width="200" height="200" fill="url(#vignette)"/>
+</svg>

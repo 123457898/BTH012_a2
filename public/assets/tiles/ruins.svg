@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="0.52" stop-color="#1f3147"/>
+      <stop offset="1" stop-color="#3c4a51"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.72" cy="0.22" r="0.44">
+      <stop offset="0" stop-color="#dce9ee" stop-opacity="0.6"/>
+      <stop offset="0.2" stop-color="#89b6c6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#89b6c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#70828a"/>
+      <stop offset="1" stop-color="#27343b"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3e5555"/>
+      <stop offset="1" stop-color="#101d22"/>
+    </linearGradient>
+    <radialGradient id="rune" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8affdf" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#8affdf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0.42" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#01060b" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#sky)"/>
+  <circle cx="140" cy="42" r="58" fill="url(#moon)"/>
+  <circle cx="140" cy="42" r="9" fill="#d7e5e7" opacity="0.65"/>
+  <path d="M0 156 Q44 140 94 151 T210 138 L210 210 L0 210Z" fill="url(#ground)"/>
+  <path d="M30 166 L44 142 L60 146 L74 128 L96 136 L108 122 L126 138 L150 132 L168 155 L190 164 L190 200 L30 200Z" fill="#131e23"/>
+  <g fill="url(#stone)">
+    <path d="M44 68 L58 62 L61 154 L48 161Z"/>
+    <path d="M155 92 L169 88 L172 159 L158 164Z"/>
+    <path d="M44 68 L96 57 L97 70 L58 76Z"/>
+    <path d="M96 57 L104 63 L103 76 L97 70Z" opacity="0.6"/>
+  </g>
+  <path d="M58 76 L96 69 L97 80 L61 86Z" fill="#26353c" opacity="0.65"/>
+  <g fill="#294136" opacity="0.82">
+    <path d="M48 143 Q58 136 66 141 Q62 151 53 153Z"/>
+    <path d="M46 84 Q54 78 62 82 Q57 89 51 90Z"/>
+    <path d="M156 150 Q166 143 172 148 Q167 156 159 158Z"/>
+    <path d="M155 101 Q164 97 169 102 Q164 109 156 109Z"/>
+  </g>
+  <g fill="none" stroke="#49755d" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <path d="M50 72 Q46 88 52 100"/>
+    <path d="M160 96 Q168 112 162 128"/>
+    <path d="M42 70 Q62 63 82 64"/>
+  </g>
+  <g fill="#6a8c89">
+    <path d="M80 174 L104 164 L112 178 L86 186Z"/>
+    <path d="M116 185 L141 176 L151 188 L122 194Z"/>
+    <path d="M22 186 L41 181 L50 190 L27 196Z"/>
+  </g>
+  <g fill="#78908d" opacity="0.65">
+    <path d="M86 174 L104 168 L108 173 L90 179Z"/>
+    <path d="M123 185 L141 180 L145 184 L126 189Z"/>
+  </g>
+  <circle cx="106" cy="176" r="17" fill="url(#rune)"/>
+  <g fill="none" stroke="#a4ffdf" stroke-width="1.2" opacity="0.72">
+    <path d="M106 170 L112 176 L106 182 L100 176Z"/>
+    <path d="M106 170 L106 182"/>
+  </g>
+  <g fill="#dff2dd" opacity="0.7">
+    <circle cx="36" cy="108" r="1.3"/>
+    <circle cx="132" cy="102" r="1.1"/>
+    <circle cx="182" cy="126" r="1.1"/>
+    <circle cx="72" cy="118" r="1.4"/>
+  </g>
+  <rect width="200" height="200" fill="url(#vignette)"/>
+</svg>

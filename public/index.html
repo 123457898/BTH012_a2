@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emberfall: The Last Beacon - a browser adventure built with HTML, CSS, DOM APIs and vanilla JavaScript.">
+  <meta name="theme-color" content="#081117">
+  <title>Emberfall: The Last Beacon</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand__mark" src="assets/favicon.svg" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Emberfall</span>
+          <span class="brand__tag">The Last Beacon</span>
+        </span>
+      </div>
+      <button id="fullscreen-button" class="button button--ghost button--small" type="button" aria-pressed="false">Enter fullscreen</button>
+    </header>
+
+    <main class="stage">
+      <section id="welcome-screen" class="screen welcome" aria-labelledby="welcome-title">
+        <div class="welcome__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__rule" aria-hidden="true"></span>
+            BTH012 &middot; Assignment 2
+          </p>
+          <h1 id="welcome-title" class="welcome__title">
+            Emberfall
+            <span class="welcome__subtitle">The Last Beacon</span>
+          </h1>
+          <p class="welcome__lead">
+            The storm has swallowed the valley. Three Ember Shards lie hidden among its
+            ruins, glades and merciless bogs. Find them, carry them to the ancient Beacon,
+            and wake the light before the dark settles for good.
+          </p>
+
+          <ol class="objective-list" aria-label="How to win">
+            <li class="objective-list__item">
+              <span class="objective-list__number">01</span>
+              <span class="objective-list__body">
+                <span class="objective-list__title">Gather three Ember Shards</span>
+                <span class="objective-list__text">Search the glades, ruins and mist for a way through.</span>
+              </span>
+            </li>
+            <li class="objective-list__item">
+              <span class="objective-list__number">02</span>
+              <span class="objective-list__body">
+                <span class="objective-list__title">Survive the valley</span>
+                <span class="objective-list__text">Bogs bite, wraiths hunt, and the Sunforged Blade changes everything.</span>
+              </span>
+            </li>
+            <li class="objective-list__item">
+              <span class="objective-list__number">03</span>
+              <span class="objective-list__body">
+                <span class="objective-list__title">Wake the Ember Beacon</span>
+                <span class="objective-list__text">Reach the Beacon with all three shards, then ignite it.</span>
+              </span>
+            </li>
+          </ol>
+
+          <div class="welcome__controls">
+            <span class="welcome__controls-label">Field controls</span>
+            <div class="control-hints">
+              <span class="control-hint"><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> or arrows to move</span>
+              <span class="control-hint"><kbd class="kbd">F</kbd> to interact</span>
+              <span class="control-hint"><kbd class="kbd">/</kbd> to type a command</span>
+            </div>
+          </div>
+
+          <div class="welcome__actions">
+            <label class="field-label" for="seed-input">
+              Map seed
+              <span class="field-label__hint">optional &mdash; leave blank for a new map</span>
+            </label>
+            <div class="seed-row">
+              <input id="seed-input" class="input seed-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Random" autocomplete="off" aria-describedby="seed-help">
+              <button id="start-button" class="button button--primary button--glow" type="button">Begin journey</button>
+            </div>
+            <span id="seed-help" class="field-help">The same seed always rebuilds the same valley.</span>
+            <button id="continue-button" class="button button--ghost button--wide" type="button">Continue a saved journey</button>
+            <p id="welcome-status" class="welcome__status" role="status" hidden></p>
+          </div>
+        </div>
+
+        <div class="welcome__visual">
+          <figure class="welcome__art-frame">
+            <img class="welcome__art" src="assets/art/hero.jpg" alt="A lone cloaked traveller with a lantern looks across a twilight valley toward an ancient tower on a high cliff.">
+            <span class="welcome__fog" aria-hidden="true"></span>
+            <span class="welcome__embers" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <figcaption class="welcome__caption">
+              <span class="welcome__caption-label">The valley, at dusk</span>
+              <span>Three shards. One Beacon. A long night.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game" aria-labelledby="game-title" tabindex="-1" hidden>
+        <h1 id="game-title" class="sr-only">Emberfall valley map</h1>
+
+        <header class="hud">
+          <div class="hud__item">
+            <span class="hud__label">Seed</span>
+            <span id="seed-label" class="hud__value hud__value--mono">&mdash;</span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Health</span>
+            <span id="health-display" class="hearts" role="img" aria-label="Health"></span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Shards</span>
+            <span id="shard-display" class="pips" role="img" aria-label="Ember Shards"></span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Turns</span>
+            <span id="turn-label" class="hud__value">0</span>
+          </div>
+          <span class="hud__spacer"></span>
+          <button id="save-button" class="button button--ghost button--small" type="button">Save journey</button>
+        </header>
+
+        <div class="game__layout">
+          <section class="map-column" aria-label="Valley map and field notes">
+            <div class="map-frame">
+              <div id="map" class="map" role="grid" aria-label="Map of the valley"></div>
+            </div>
+            <div class="map-footer">
+              <p class="map-hint">
+                <span class="map-hint__key">Tip</span>
+                Click a neighbouring tile to move. Hover a tile to study its contents.
+              </p>
+              <ul class="legend" aria-label="Map legend">
+                <li><img src="assets/sprites/wanderer.svg" alt="" class="legend__icon"><span>You</span></li>
+                <li><img src="assets/sprites/ember-shard.svg" alt="" class="legend__icon"><span>Shard</span></li>
+                <li><img src="assets/sprites/gloom-wraith.svg" alt="" class="legend__icon"><span>Wraith</span></li>
+                <li><img src="assets/sprites/mire.svg" alt="" class="legend__icon"><span>Mire</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <aside class="sidebar" aria-label="Journey details">
+            <section class="panel location-panel">
+              <p class="panel__eyebrow">Current location</p>
+              <h2 id="location-title" class="panel__title">Base Camp</h2>
+              <p id="location-description" class="location-panel__description"></p>
+              <ul id="location-contents" class="contents-list" aria-label="Items and dangers here"></ul>
+            </section>
+
+            <section class="panel inventory-panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Pack</h2>
+                <span id="inventory-count" class="badge">0</span>
+              </div>
+              <ul id="inventory-list" class="inventory-list" aria-label="Carried items"></ul>
+              <p id="inventory-empty" class="empty-note">Your pack is empty. Search the valley for anything useful.</p>
+            </section>
+
+            <section class="panel controls-panel">
+              <h2 class="panel__title">Take action</h2>
+              <div id="dpad" class="dpad" role="group" aria-label="Move the wanderer">
+                <button class="dpad__button dpad__button--north" type="button" data-direction="north" aria-label="Move north">&#9650;</button>
+                <button class="dpad__button dpad__button--west" type="button" data-direction="west" aria-label="Move west">&#9664;</button>
+                <button class="dpad__button dpad__button--east" type="button" data-direction="east" aria-label="Move east">&#9654;</button>
+                <button class="dpad__button dpad__button--south" type="button" data-direction="south" aria-label="Move south">&#9660;</button>
+              </div>
+              <button id="interact-button" class="button button--accent button--wide" type="button">Take</button>
+              <form id="command-form" class="command-form" autocomplete="off">
+                <label class="sr-only" for="command-input">Type a command</label>
+                <input id="command-input" class="input command-input" type="text" maxlength="80" placeholder="Type a command&hellip;" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button id="command-submit" class="button button--primary" type="submit">Send</button>
+              </form>
+              <p class="command-hint"><kbd class="kbd">/</kbd> focuses this field. Press <kbd class="kbd">Esc</kbd> to return to the map.</p>
+            </section>
+
+            <section class="panel log-panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Journal</h2>
+                <span id="log-count" class="badge">0</span>
+              </div>
+              <ol id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"></ol>
+            </section>
+          </aside>
+        </div>
+
+        <div id="game-over" class="overlay" hidden>
+          <div class="overlay__card" role="dialog" aria-modal="true" aria-labelledby="game-over-title" aria-describedby="game-over-text">
+            <p id="game-over-eyebrow" class="overlay__eyebrow">Victory</p>
+            <h2 id="game-over-title" class="overlay__title">The valley is alight.</h2>
+            <p id="game-over-text" class="overlay__text"></p>
+            <dl class="overlay__stats">
+              <div class="overlay__stat">
+                <dt>Turns</dt>
+                <dd id="overlay-turns">0</dd>
+              </div>
+              <div class="overlay__stat">
+                <dt>Health left</dt>
+                <dd id="overlay-health">0/0</dd>
+              </div>
+              <div class="overlay__stat">
+                <dt>Shards</dt>
+                <dd id="overlay-shards">0/3</dd>
+              </div>
+            </dl>
+            <div class="overlay__actions">
+              <button id="new-journey-button" class="button button--primary" type="button">New journey</button>
+              <button id="return-title-button" class="button button--ghost" type="button">Return to title</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <noscript>
+    <p class="noscript-message">Emberfall needs JavaScript to draw the valley and listen for your commands.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
