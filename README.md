@@ -4,6 +4,8 @@
 
 Emberfall is a turn-based exploration game built with vanilla JavaScript, HTML5 DOM APIs and external CSS. The player crosses a randomly generated valley, collects three Ember Shards, survives hazards and a wraith, and rekindles an ancient Beacon.
 
+[![Deploy Emberfall to GitHub Pages](https://github.com/123457898/BTH012_a2/actions/workflows/pages.yml/badge.svg)](https://github.com/123457898/BTH012_a2/actions/workflows/pages.yml)
+
 ![Emberfall welcome screen](docs/screenshots/welcome.jpg)
 
 ## Quick start
@@ -35,26 +37,18 @@ Additional test commands:
 
 To test persistence locally, use **Save journey** in the HUD, reload the page, then choose **Continue a saved journey**. The snapshot is written to `saves/game-state.json`. The directory and file are created on first save and are ignored by git.
 
-## Play and submission URLs
+## Live game and submission links
 
-The public repository is intended to be named `BTH012_a2`. After it is pushed and GitHub Pages is enabled, the submissions are:
+The project is published in a public GitHub repository, with GitHub Pages enabled from the Actions workflow.
 
-| Submission item | URL pattern |
+| Submission item | URL |
 | --- | --- |
-| Playable game | `https://<github-username>.github.io/BTH012_a2/` |
-| Source repository | `https://github.com/<github-username>/BTH012_a2` |
-| Final commit | The commit URL copied from the repository's **Commits** page. |
+| Playable game | <https://123457898.github.io/BTH012_a2/> |
+| Source repository | <https://github.com/123457898/BTH012_a2> |
+| Actions workflow | <https://github.com/123457898/BTH012_a2/actions/workflows/pages.yml> |
+| Final commit | Open the [Commits](https://github.com/123457898/BTH012_a2/commits/master) page and copy the latest commit URL. |
 
-The repository already contains a GitHub Actions workflow. The workflow tests, lints and builds the browser-only site, then deploys `dist/` with GitHub Pages.
-
-### Publish checklist
-
-1. Create a **public** GitHub repository named `BTH012_a2`. Do not add a README, licence or `.gitignore` on GitHub; the project already has them.
-2. In the repository open **Settings -> Pages -> Build and deployment** and set **Source** to **GitHub Actions**. The workflow uses an Actions artifact, not "Deploy from a branch".
-3. Push the prepared branch. The local repository is initialised on `master`; the workflow listens for both `master` and `main`, so either branch name works.
-4. Wait for the **Deploy Emberfall to GitHub Pages** workflow to finish. If Pages was not enabled before the first run, enable it as in step 2 and re-run the workflow.
-5. Open the game at `https://<github-username>.github.io/BTH012_a2/`.
-6. Open **Commits**, copy the final commit URL, and submit that URL together with the game URL and the video.
+The default branch is `master`. Pushes to `master` or `main` run the tests, lint, static build and deployment again. The Pages source is set to **GitHub Actions**; keep that setting if you change repository settings.
 
 On GitHub Pages, the browser talks to a static host: the Node save API is absent, so **Save journey** and **Continue a saved journey** automatically use this browser's `localStorage`. Locally, `npm start` keeps using Node's `fs` module for the optional persistence feature. The game is fully playable in both modes.
 

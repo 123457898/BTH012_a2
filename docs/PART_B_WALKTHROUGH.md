@@ -24,8 +24,8 @@ Use Node.js 22.13+ or Node 24+ (the same range as `package.json`).
    ```
 2. In the browser, keep these tabs ready:
    - the local game at <http://127.0.0.1:4173>;
-   - the public GitHub repository (`https://github.com/<your-username>/BTH012_a2`);
-   - the live GitHub Pages game (`https://<your-username>.github.io/BTH012_a2/`);
+   - the public GitHub repository (`https://github.com/123457898/BTH012_a2`);
+   - the live GitHub Pages game (`https://123457898.github.io/BTH012_a2/`);
    - the repository's **Actions** page and its final **Commits** page.
 3. Open the project in Visual Studio Code. Useful tabs:
    - `public/index.html`
@@ -250,7 +250,7 @@ Say something close to this, in your own words:
 
 Show the GitHub repository, the green Actions run and the live Pages game. Say:
 
-> The complete source is in the public repository, and the GitHub Actions workflow tested, linted, built and deployed it. The playable site is **[PASTE LIVE GITHUB PAGES URL]**. The final commit URL is **[PASTE FINAL COMMIT URL]**. Locally, the game runs with `npm start`, and the Node version uses the fs save API shown earlier. Thank you for watching.
+> The complete source is in the public repository, and the GitHub Actions workflow tested, linted, built and deployed it. The playable site is **https://123457898.github.io/BTH012_a2/**. The final commit URL is the latest commit on the repository's `master` branch, shown on screen. Locally, the game runs with `npm start`, and the Node version uses the fs save API shown earlier. Thank you for watching.
 
 ## If the recording runs long
 

@@ -1,6 +1,6 @@
 # Assignment 2 Submission Checklist
 
-This file turns the Canvas/GitHub instructions into a concrete checklist for this project. The code, tests, documentation and GitHub Pages workflow are prepared. Publishing the repository and recording the video require the student's own GitHub login and voice.
+This file turns the Canvas/GitHub instructions into a concrete checklist for this project. The code, tests, documentation, public repository and GitHub Pages deployment are in place. Recording the 10-20 minute video and submitting it in Canvas are the remaining student tasks.
 
 ## Already prepared in this project
 
@@ -8,36 +8,32 @@ This file turns the Canvas/GitHub instructions into a concrete checklist for thi
 - 14 Vitest files with **319 passing tests** and a clean `npm run lint`.
 - `scripts/build-pages.js` for the static site and `.github/workflows/pages.yml` for automatic deployment.
 - Relative browser URLs and a `localStorage` save fallback so the game works at a GitHub Pages project URL.
-- Local git repository on branch `master` with a clean committed history.
+- Public GitHub repository at <https://github.com/123457898/BTH012_a2>, default branch `master`, with local and remote histories aligned.
+- GitHub Pages enabled with the workflow build type; the deployed game is at <https://123457898.github.io/BTH012_a2/>.
 - Design specification, graphics provenance, recording script and peer-review form under `docs/`.
-- A `README.md` with local run, test and publish instructions.
+- A `README.md` with local run, test and live deployment links.
 
-## 1. Publish the repository on GitHub
+## 1. GitHub publication - complete
 
-1. On GitHub create a new **public** repository named `BTH012_a2`. Leave it empty: do not add a README, licence or `.gitignore`.
-2. Open a terminal in this project folder (`bth012-a2`) and run:
-   ```bash
-   git remote add origin https://github.com/<your-github-username>/BTH012_a2.git
-   git push -u origin master
-   ```
-   If you prefer the branch name `main`, run `git branch -M main` before pushing, then `git push -u origin main`. The workflow listens for both names.
-3. If Git asks for credentials, sign in with a GitHub account that has write access to the new repository.
-4. Open the repository on GitHub and confirm that the code and `.github/workflows/pages.yml` are visible.
+- Repository: <https://github.com/123457898/BTH012_a2>
+- Visibility: **Public**
+- Default branch: `master`
+- The repository contains all source files, tests, documentation, screenshots and the GitHub Actions workflow.
+- To publish later changes from a terminal with GitHub access, use the normal `git add`, `git commit` and `git push origin master` commands. A push to `master` or `main` reruns the deployment workflow.
 
-## 2. Enable GitHub Pages
+## 2. GitHub Pages deployment - complete
 
-1. In the repository open **Settings -> Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**. This workflow deploys an artifact; do not choose "Deploy from a branch".
-3. Open the **Actions** tab and wait for **Deploy Emberfall to GitHub Pages** to finish. If the workflow failed at the Pages step before Pages was enabled, re-run the workflow after enabling Pages.
-4. The deployed site URL is:
-   ```text
-   https://<your-github-username>.github.io/BTH012_a2/
-   ```
-5. Open the deployed URL and check:
-   - the welcome screen and hero image load;
-   - seed `2025` can be played to victory;
-   - **Save journey** reports "saved in this browser" and **Continue a saved journey** restores after a reload;
-   - the browser console has no uncaught errors.
+- Pages source: **GitHub Actions** (build type `workflow`).
+- Workflow: <https://github.com/123457898/BTH012_a2/actions/workflows/pages.yml>
+- Live game: <https://123457898.github.io/BTH012_a2/>
+- GitHub reported the build and deploy jobs as successful, and the `github-pages` deployment environment status as `success`.
+
+Verify from a normal browser:
+
+- [ ] The welcome screen and hero image load.
+- [ ] Seed `2025` can be played to victory.
+- [ ] **Save journey** reports "saved in this browser" and **Continue a saved journey** restores after a reload.
+- [ ] The browser console has no uncaught errors.
 
 ## 3. Find the final commit URL
 
@@ -98,13 +94,13 @@ Re-submit the new commit URL if you push changes that you want graded.
 | ES6 modules (5) | Project structure | `"type": "module"`, import/export across core/client/server/tests |
 | Iterators/generators (5) | `prng.js` and `world.js` | `randomNumberStream`, `*locationsInReadingOrder`, `[Symbol.iterator]` |
 | Arrow functions and closures (5) | `items.js`, `ui.js` | Arrow actions closing over `game`/`player`, arrow event handlers, injected callbacks |
-| GitHub repository and playable Pages URL | Publish checklist above | Public repo, Actions deployment, Pages URL |
+| GitHub repository and playable Pages URL | Sections 1-2 above | Public repo, Actions deployment, Pages URL |
 | Video demonstration (30) | Video | 10-20 minute recording following `PART_B_WALKTHROUGH.md` |
 
 ## Final pre-flight check
 
-- [ ] Repository is public and the final commit is pushed.
-- [ ] GitHub Actions run is green.
-- [ ] `https://<your-github-username>.github.io/BTH012_a2/` is playable.
+- [x] Repository is public and the final commit is pushed.
+- [ ] The latest GitHub Actions run is green (check after any new push).
+- [ ] <https://123457898.github.io/BTH012_a2/> is verified in a normal browser.
 - [ ] Video is 10-20 minutes, clear, and follows the required order.
 - [ ] Video URL/recording, commit URL and Pages URL are ready for Canvas.
